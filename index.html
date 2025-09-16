@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hepatites Virais - Guia Completo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-indigo: #0d0a1b;
+            --electric-blue: #06b6d4;
+            --bright-pink: #d946ef;
+            --neon-cyan: #00f5d4;
+            --neon-purple: #9d4edd;
+            --neon-green: #4ade80;
+            --neon-yellow: #fefc5d;
+            --dark-card: #1a152e;
+            --darker-card: #161228;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-indigo);
+            color: #e2e8f0;
+            transition: background-color 0.5s ease;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container-custom {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        
+        .text-glow-blue {
+            text-shadow: 0 0 8px var(--electric-blue);
+        }
+        
+        .text-glow-pink {
+            text-shadow: 0 0 8px var(--bright-pink);
+        }
+        
+        .text-glow-cyan {
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+        
+        .section-card {
+            background-color: var(--dark-card);
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            border-radius: 1rem;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(14, 165, 233, 0.25);
+        }
+        
+        .neon-border-blue {
+            border: 1px solid var(--electric-blue);
+            box-shadow: 0 0 5px var(--electric-blue), inset 0 0 5px var(--electric-blue);
+        }
+        
+        .neon-border-cyan {
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 5px var(--neon-cyan), inset 0 0 5px var(--neon-cyan);
+        }
+        
+        .neon-border-pink {
+            border: 1px solid var(--bright-pink);
+            box-shadow: 0 0 5px var(--bright-pink), inset 0 0 5px var(--bright-pink);
+        }
+        
+        .neon-border-purple {
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 5px var(--neon-purple), inset 0 0 5px var(--neon-purple);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 500px;
+        }
+        
+        .chart-button {
+            background: transparent;
+            border: 2px solid var(--electric-blue);
+            color: var(--electric-blue);
+            transition: all 0.3s ease;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .chart-button:hover, .chart-button.active {
+            background-color: var(--electric-blue);
+            color: var(--deep-indigo);
+            box-shadow: 0 0 20px var(--electric-blue);
+        }
+        
+        .interpret-label {
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+        
+        .interpret-select {
+            background-color: var(--darker-card);
+            border: 1px solid var(--neon-purple);
+            color: #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        
+        .interpret-btn {
+            background: linear-gradient(45deg, var(--bright-pink), var(--neon-purple));
+            box-shadow: 0 0 15px var(--bright-pink);
+            color: white;
+            font-weight: bold;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .interpret-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--bright-pink);
+        }
+        
+        .virus-container {
+            width: 320px;
+            height: 320px;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .virus-part {
+            position: absolute;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 0 10px currentColor;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 5px;
+            z-index: 10;
+        }
+        
+        .virus-part:hover, .virus-part.active {
+            transform: scale(1.2);
+            box-shadow: 0 0 25px currentColor;
+            z-index: 100;
+        }
+        
+        .lifecycle-step {
+            background-color: var(--dark-card);
+            border: 2px solid var(--neon-purple);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .lifecycle-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+        
+        .lifecycle-step.active {
+            background-color: rgba(157, 78, 221, 0.2);
+            box-shadow: 0 0 25px var(--neon-purple);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--dark-card);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background-color: var(--darker-card);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--neon-cyan);
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(79, 70, 229, 0.2);
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 0;
+            font-weight: 500;
+            color: #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--electric-blue);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .diagnostic-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .diagnostic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .marker-pair {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .marker-item {
+            flex: 1;
+        }
+
+        .sup-text {
+            font-size: 0.7em;
+            vertical-align: super;
+            color: #a5b4fc;
+        }
+        
+        .collapsible {
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .virus-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .virus-part {
+                font-size: 0.7rem;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .nav-link {
+                padding: 0.5rem;
+            }
+
+            .marker-pair {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0d0a1b]/90 backdrop-blur-lg border-b border-[#3730a3]">
+        <div class="container-custom">
+            <div class="flex flex-col items-center py-4">
+                <h1 class="text-2xl md:text-3xl font-bold text-[#06b6d4] tracking-wide text-glow-blue mb-2">Hepatites Virais</h1>
+                <nav class="nav-container flex flex-wrap justify-center space-x-2 md:space-x-6">
+                    <a href="#overview" class="nav-link text-sm md:text-base">VISÃO GERAL</a>
+                    <a href="#hepa" class="nav-link text-sm md:text-base font-bold text-[#00f5d4]">A</a>
+                    <a href="#hepb" class="nav-link text-sm md:text-base font-bold text-[#06b6d4]">B</a>
+                    <a href="#hepc" class="nav-link text-sm md:text-base font-bold text-[#d946ef]">C</a>
+                    <a href="#hepd-e" class="nav-link text-sm md:text-base font-bold text-[#9d4edd]">D&E</a>
+                    <a href="#diagnosis" class="nav-link text-sm md:text-base font-bold text-[#fefc5d]">DIAGNÓSTICOS</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-custom pt-32 pb-16 space-y-24">
+
+        <section id="overview" class="scroll-mt-24">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-8 text-[#06b6d4] text-glow-blue">Visão Geral das Hepatites Virais</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto text-slate-300 mb-12">Hepatite é qualquer inflamação no fígado. As hepatites virais são causadas por diferentes vírus (A, B, C, D, E) que têm como alvo principal os hepatócitos. A principal diferença entre elas reside na forma de transmissão, na capacidade de causar doença crônica e na disponibilidade de vacinas.</p>
+            
+            <div class="section-card p-6 neon-border-blue">
+                <div class="overflow-x-auto">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th class="text-left">Característica</th>
+                                <th class="text-center font-bold text-[#00f5d4]">A</th>
+                                <th class="text-center font-bold text-[#06b6d4]">B</th>
+                                <th class="text-center font-bold text-[#d946ef]">C</th>
+                                <th class="text-center font-bold text-[#9d4edd]">D</th>
+                                <th class="text-center font-bold text-[#9d4edd]">E</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Transmissão Principal</td>
+                                <td class="text-center">Fecal-oral</td>
+                                <td class="text-center">Sexual, Parenteral, Vertical</td>
+                                <td class="text-center">Parenteral, Sexual</td>
+                                <td class="text-center">Parenteral (com VHB)</td>
+                                <td class="text-center">Fecal-oral</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Cronifica?</td>
+                                <td class="text-center text-green-400 font-semibold">Não</td>
+                                <td class="text-center text-amber-400 font-semibold">Sim</td>
+                                <td class="text-center text-amber-400 font-semibold">Sim</td>
+                                <td class="text-center text-amber-400 font-semibold">Sim</td>
+                                <td class="text-center text-green-400 font-semibold">Não*</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Vacina Disponível?</td>
+                                <td class="text-center text-green-400 font-semibold">Sim</td>
+                                <td class="text-center text-green-400 font-semibold">Sim</td>
+                                <td class="text-center text-rose-400 font-semibold">Não</td>
+                                <td class="text-center text-blue-400">Indireta (vacina VHB)</td>
+                                <td class="text-center text-rose-400 font-semibold">Não</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Material Genético</td>
+                                <td class="text-center">RNA</td>
+                                <td class="text-center">DNA</td>
+                                <td class="text-center">RNA</td>
+                                <td class="text-center">RNA (defeituoso)</td>
+                                <td class="text-center">RNA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-4 text-sm text-slate-400">*A Hepatite E geralmente não cronifica, exceto em pacientes imunossuprimidos.</p>
+            </div>
+        </section>
+
+        <section id="hepa" class="scroll-mt-24">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-8 text-[#00f5d4] text-glow-cyan">Hepatite A</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto text-slate-300 mb-12">A Hepatite A é uma doença aguda e autolimitada, o que significa que <span class="text-green-400 font-semibold">não se torna crônica</span>. É mais comum em áreas com saneamento básico precário. A prevenção é a chave, através da higiene e da vacinação.</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="section-card p-6 neon-border-cyan">
+                    <h3 class="text-xl font-semibold mb-3 text-[#00f5d4]">Transmissão</h3>
+                    <p class="text-slate-300">Ocorre principalmente pela via <span class="text-amber-300">fecal-oral</span>, através do consumo de água ou alimentos contaminados com o vírus. A prática de sexo oral-anal também é uma via de transmissão.</p>
+                </div>
+                <div class="section-card p-6 neon-border-cyan">
+                    <h3 class="text-xl font-semibold mb-3 text-[#00f5d4]">Quadro Clínico</h3>
+                    <p class="text-slate-300">Após um período de incubação de 2 a 4 semanas, os sintomas podem surgir, incluindo febre, mal-estar, náuseas e icterícia (pele e olhos amarelados). Muitas vezes, especialmente em crianças, a infecção é assintomática.</p>
+                </div>
+                <div class="section-card p-6 neon-border-cyan">
+                    <h3 class="text-xl font-semibold mb-3 text-[#00f5d4]">Prevenção e Vacina</h3>
+                    <p class="text-slate-300">A melhor forma de prevenção é a melhoria das condições de higiene e saneamento. A <span class="text-green-400">vacina contra a Hepatite A</span> está disponível e é altamente eficaz, sendo administrada em 2 doses.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="hepb" class="scroll-mt-24">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-8 text-[#06b6d4] text-glow-blue">Hepatite B</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto text-slate-300 mb-12">A Hepatite B é uma infecção complexa causada por um vírus de DNA. Pode se manifestar de forma aguda ou crônica, com a forma crônica podendo levar a complicações graves como cirrose e câncer de fígado.</p>
+            
+            <div class="section-card p-6 mb-12 neon-border-blue">
+                <h3 class="text-2xl font-bold text-center mb-6 text-[#06b6d4]">Estrutura Viral Interativa</h3>
+                <p class="text-center text-slate-300 mb-8">Passe o mouse ou clique nos componentes do vírus para entender sua estrutura e função:</p>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <div class="virus-container">
+                        <div id="envelope" class="virus-part" style="width: 260px; height: 260px; top: 30px; left: 30px; background-color: rgba(14, 165, 233, 0.1); border: 2px dashed #0ea5e9; box-shadow: 0 0 15px #0ea5e9; color: #0ea5e9; z-index: 1;">Envelope Lipídico</div>
+                        <div id="nucleocapsid" class="virus-part" style="width: 130px; height: 130px; top: 95px; left: 95px; background-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 20px #ef4444; color: white; z-index: 20;">Nucleocápside<br>(HBcAg)</div>
+                        <div id="dna" class="virus-part" style="width: 70px; height: 70px; top: 125px; left: 125px; background-color: rgba(217, 70, 239, 0.9); box-shadow: 0 0 20px #d946ef; color: white; z-index: 30;">DNA Viral</div>
+                        <div id="hbsag-protein" class="virus-part protein" style="width: 45px; height: 45px; top: 35px; left: 138px; background-color: rgba(6, 182, 212, 0.9); box-shadow: 0 0 15px #06b6d4; color: white; z-index: 40;">HBsAg</div>
+                        <div id="hbeag-protein" class="virus-part protein" style="width: 45px; height: 45px; top: 135px; left: 235px; background-color: rgba(157, 78, 221, 0.9); box-shadow: 0 0 15px #9d4edd; color: white; z-index: 40;">HBeAg</div>
+                        <div id="polymerase" class="virus-part protein" style="width: 45px; height: 45px; top: 210px; left: 138px; background-color: rgba(74, 222, 128, 0.9); box-shadow: 0 0 15px #4ade80; color: white; z-index: 40;">Polimerase</div>
+                    </div>
+                    <div id="virus-info-box" class="section-card p-6 md:w-1/2 neon-border-blue">
+                        <h3 class="text-xl font-bold text-[#06b6d4] mb-3">Componentes do VHB</h3>
+                        <p class="text-slate-300">Passe o mouse ou clique nos componentes do vírus para ver informações detalhadas sobre cada parte estrutural do vírus da Hepatite B.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-card p-6 neon-border-blue">
+                <h3 class="text-2xl font-bold text-center mb-6 text-[#06b6d4]">Marcadores Sorológicos da Hepatite B</h3>
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button data-scenario="acute" class="chart-button py-2 px-6 font-semibold active">Infecção Aguda</button>
+                    <button data-scenario="chronic" class="chart-button py-2 px-6 font-semibold">Infecção Crônica</button>
+                    <button data-scenario="resolved" class="chart-button py-2 px-6 font-semibold">Infecção Curada</button>
+                    <button data-scenario="vaccine" class="chart-button py-2 px-6 font-semibold">Imunidade por Vacina</button>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="hepatitisBChart"></canvas>
+                </div>
+                
+                <div id="chart-description-container" class="mt-8 p-6 bg-[#161228] rounded-xl border border-[#3730a3]">
+                    <h4 class="font-bold text-xl text-[#06b6d4] mb-3">Interpretação dos Marcadores</h4>
+                    <p id="chart-description" class="text-slate-300"></p>
+                </div>
+            </div>
+            
+            <div class="section-card p-6 mt-12 neon-border-blue">
+                <h3 class="text-2xl font-bold text-center mb-6 text-[#06b6d4]">Ciclo de Vida do Vírus da Hepatite B</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="lifecycle-step" data-step="entry">
+                        <div class="text-3xl mb-3 text-[#d946ef]">1</div>
+                        <h4 class="font-bold text-lg mb-2 text-[#d946ef]">Entrada Viral</h4>
+                        <p class="text-sm text-slate-300 step-description">O vírus se liga aos receptores NTCP na superfície do hepatócito e entra na célula por endocitose.</p>
+                    </div>
+                    <div class="lifecycle-step" data-step="unc coating">
+                        <div class="text-3xl mb-3 text-[#d946ef]">2</div>
+                        <h4 class="font-bold text-lg mb-2 text-[#d946ef]">Liberação do DNA</h4>
+                        <p class="text-sm text-slate-300 step-description">O nucleocapsídeo libera o DNA viral no citoplasma, que é transportado para o núcleo.</p>
+                    </div>
+                    <div class="lifecycle-step" data-step="replication">
+                        <div class="text-3xl mb-3 text-[#d946ef]">3</div>
+                        <h4 class="font-bold text-lg mb-2 text-[#d946ef]">Replicação</h4>
+                        <p class="text-sm text-slate-300 step-description">O DNA viral é convertido em cccDNA (covalently closed circular DNA), que serve como modelo para transcrição.</p>
+                    </div>
+                    <div class="lifecycle-step" data-step="assembly">
+                        <div class="text-3xl mb-3 text-[#d946ef]">4</div>
+                        <h4 class="font-bold text-lg mb-2 text-[#d946ef]">Montagem e Liberação</h4>
+                        <p class="text-sm text-slate-300 step-description">As novas partículas virais são montadas no citoplasma e liberadas por exocitose para infectar novas células.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hepc" class="scroll-mt-24">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-8 text-[#d946ef] text-glow-pink">Hepatite C</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto text-slate-300 mb-12">Conhecida como a <span class="text-pink-300 font-semibold">"epidemia silenciosa"</span>, a Hepatite C frequentemente evolui para a forma crônica sem apresentar sintomas. A maioria dos infectados (<span class="text-amber-300">70-80%</span>) não elimina o vírus espontaneamente. Felizmente, tratamentos modernos oferecem altas taxas de cura (<span class="text-green-400">superior a 95%</span>).</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="section-card p-6 neon-border-pink">
+                    <h3 class="text-xl font-semibold mb-3 text-[#d946ef]">Transmissão e Fatores de Risco</h3>
+                    <ul class="space-y-2 list-disc list-inside text-slate-300">
+                        <li>Compartilhamento de agulhas e seringas.</li>
+                        <li>Transfusão de sangue antes de 1993.</li>
+                        <li>Procedimentos como tatuagens, piercings e manicure com material não esterilizado.</li>
+                        <li>Transmissão sexual (menos comum, mas possível).</li>
+                        <li>Transmissão vertical (da mãe para o filho durante a gravidez ou parto).</li>
+                    </ul>
+                </div>
+                <div class="section-card p-6 neon-border-pink">
+                    <h3 class="text-xl font-semibold mb-3 text-[#d946ef]">Progressão da Doença</h3>
+                    <ul class="space-y-2 list-disc list-inside text-slate-300">
+                        <li><span class="text-amber-300">70-80%</span> dos casos evoluem para hepatite crônica</li>
+                        <li><span class="text-amber-300">20-30%</span> desenvolvem cirrose hepática em 20-30 anos</li>
+                        <li><span class="text-rose-400">1-5%</span> dos casos de cirrose evoluem para carcinoma hepatocelular</li>
+                        <li>Tratamentos atuais têm taxa de cura <span class="text-green-400">superior a 95%</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="hepd-e" class="scroll-mt-24">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-8 text-[#9d4edd] text-glow-pink">Hepatites D & E</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto text-slate-300 mb-12">As hepatites D e E são menos comuns no Brasil, mas possuem características distintas e importantes.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="section-card p-6 neon-border-purple">
+                    <h3 class="text-xl font-semibold mb-3 text-[#9d4edd]">Hepatite D (Vírus Delta)</h3>
+                    <p class="text-slate-300 mb-4">É um <span class="text-purple-300">"vírus defeituoso"</span> que precisa do vírus da Hepatite B (VHB) para se replicar. Portanto, a infecção por VHD só ocorre em pessoas que já têm VHB.</p>
+                    <ul class="space-y-2 list-disc list-inside text-slate-300">
+                        <li><strong class="text-[#9d4edd]">Co-infecção:</strong> Infecção simultânea por VHB e VHD. Geralmente aguda.</li>
+                        <li><strong class="text-[#9d4edd]">Superinfecção:</strong> Infecção por VHD em um portador crônico de VHB. Aumenta muito o risco de doença grave e cirrose.</li>
+                        <li><strong class="text-[#9d4edd]">Prevenção:</strong> A vacina contra a Hepatite B também previne a Hepatite D.</li>
+                        <li><strong class="text-[#9d4edd]">Diagnóstico:</strong> Pesquisa de Anti-VHD e RNA do VHD.</li>
+                    </ul>
+                </div>
+                <div class="section-card p-6 neon-border-purple">
+                    <h3 class="text-xl font-semibold mb-3 text-[#9d4edd]">Hepatite E</h3>
+                    <p class="text-slate-300 mb-4">Similar à Hepatite A em sua forma de transmissão (fecal-oral) e por geralmente causar uma doença aguda. Não é comum no Brasil.</p>
+                    <ul class="space-y-2 list-disc list-inside text-slate-300">
+                        <li><strong class="text-[#9d4edd]">Transmissão:</strong> Contato com fezes, água ou alimentos contaminados. Consumo de carne de porco mal cozida também é uma fonte.</li>
+                        <li><strong class="text-[#9d4edd]">Gravidade:</strong> É <span class="text-rose-400">particularmente perigosa para gestantes</span>, podendo levar a uma hepatite fulminante.</li>
+                        <li><strong class="text-[#9d4edd]">Cronificação:</strong> Rara, mas pode ocorrer em pacientes com o sistema imunológico comprometido.</li>
+                        <li><strong class="text-[#9d4edd]">Diagnóstico:</strong> Pesquisa de Anti-VHE IgM e IgG, e RNA do VHE.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="diagnosis" class="scroll-mt-24">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-8 text-[#fefc5d] text-glow-pink">DIAGNÓSTICOS</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                <div class="section-card diagnostic-card p-6 text-center neon-border-cyan">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-500/20 flex items-center justify-center">
+                        <span class="text-2xl text-blue-400">A</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-blue-400">Hepatite A</h3>
+                    <p class="text-slate-300 text-sm mb-4">Diagnóstico baseado em marcadores sorológicos específicos.</p>
+                    <div class="bg-[#161228] p-4 rounded-lg text-left">
+                        <p class="text-sm text-slate-400"><strong>Anti-HAV IgM:</strong> Infecção aguda</p>
+                        <p class="text-sm text-slate-400"><strong>Anti-HAV IgG:</strong> Imunidade (vacina ou infecção prévia)</p>
+                    </div>
+                </div>
+                
+                <div class="section-card diagnostic-card p-6 text-center neon-border-blue">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center">
+                        <span class="text-2xl text-green-400">B</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-green-400">Hepatite B</h3>
+                    <p class="text-slate-300 text-sm mb-4">Interpretação complexa com múltiplos marcadores.</p>
+                    <div class="bg-[#161228] p-4 rounded-lg text-left">
+                        <p class="text-sm text-slate-400"><strong>HBsAg:</strong> Infecção ativa</p>
+                        <p class="text-sm text-slate-400"><strong>Anti-HBs:</strong> Imunidade</p>
+                        <p class="text-sm text-slate-400"><strong>Anti-HBc:</strong> Contato prévio</p>
+                    </div>
+                </div>
+                
+                <div class="section-card diagnostic-card p-6 text-center neon-border-pink">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-purple-500/20 flex items-center justify-center">
+                        <span class="text-2xl text-purple-400">C</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-purple-400">Hepatite C</h3>
+                    <p class="text-slate-300 text-sm mb-4">Diagnóstico em duas etapas com confirmação viral.</p>
+                    <div class="bg-[#161228] p-4 rounded-lg text-left">
+                        <p class="text-sm text-slate-400"><strong>Anti-HCV:</strong> Triagem inicial</p>
+                        <p class="text-sm text-slate-400"><strong>HCV-RNA:</strong> Confirmação e carga viral</p>
+                        <p class="text-sm text-slate-400"><strong>Genotipagem:</strong> Define tratamento</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-card p-8 mb-12 neon-border-blue">
+                <h3 class="text-2xl font-bold text-center mb-6 text-[#06b6d4]">Interpretador de Resultados - Hepatite B</h3>
+                <p class="text-lg text-center max-w-3xl mx-auto text-slate-300 mb-8">Selecione os resultados do seu exame. Nosso algoritmo analisa a combinação e te dá uma interpretação precisa e didática.</p>
+                
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <div class="marker-pair">
+                        <div class="marker-item neon-border-blue p-4 rounded-lg">
+                            <label for="hbsag" class="block font-semibold mb-2 interpret-label">HBsAg<span class="sup-text"> (Antígeno de Superfície)</span></label>
+                            <select id="hbsag" class="w-full p-3 interpret-select">
+                                <option value="nr">Não Reagente</option>
+                                <option value="r">Reagente</option>
+                            </select>
+                        </div>
+                        
+                        <div class="marker-item neon-border-blue p-4 rounded-lg">
+                            <label for="anti-hbs" class="block font-semibold mb-2 interpret-label">Anti-HBs<span class="sup-text"> (Anticorpo de Superfície)</span></label>
+                            <select id="anti-hbs" class="w-full p-3 interpret-select">
+                               <option value="nr">Não Reagente</option>
+                               <option value="r">Reagente</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="marker-pair">
+                        <div class="marker-item neon-border-blue p-4 rounded-lg">
+                            <label for="hbeag" class="block font-semibold mb-2 interpret-label">HBeAg<span class="sup-text"> (Antígeno 'e')</span></label>
+                            <select id="hbeag" class="w-full p-3 interpret-select">
+                                <option value="nr">Não Reagente</option>
+                                <option value="r">Reagente</option>
+                            </select>
+                        </div>
+                        
+                        <div class="marker-item neon-border-blue p-4 rounded-lg">
+                            <label for="anti-hbe" class="block font-semibold mb-2 interpret-label">Anti-HBe<span class="sup-text"> (Anticorpo 'e')</span></label>
+                            <select id="anti-hbe" class="w-full p-3 interpret-select">
+                                <option value="nr">Não Reagente</option>
+                                <option value="r">Reagente</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="marker-pair">
+                        <div class="marker-item neon-border-blue p-4 rounded-lg">
+                            <label for="anti-hbc-igm" class="block font-semibold mb-2 interpret-label">Anti-HBc IgM<span class="sup-text"> (Anticorpo do Núcleo IgM)</span></label>
+                            <select id="anti-hbc-igm" class="w-full p-3 interpret-select">
+                                <option value="nr">Não Reagente</option>
+                                <option value="r">Reagente</option>
+                            </select>
+                        </div>
+                        
+                        <div class="marker-item neon-border-blue p-4 rounded-lg">
+                            <label for="anti-hbc-igg" class="block font-semibold mb-2 interpret-label">Anti-HBc IgG<span class="sup-text"> (Anticorpo do Núcleo IgG)</span></label>
+                            <select id="anti-hbc-igg" class="w-full p-3 interpret-select">
+                                <option value="nr">Não Reagente</option>
+                                <option value="r">Reagente</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-10">
+                    <button id="interpret-btn" class="interpret-btn text-white font-bold py-3 px-10 rounded-full">Interpretar Resultados</button>
+                </div>
+                
+                <div id="interpretation-result" class="mt-8 p-6 bg-[#161228] rounded-xl border border-[#d946ef] shadow-lg hidden">
+                    <h4 class="font-bold text-xl text-[#d946ef] mb-3">Análise Concluída:</h4>
+                    <p id="interpretation-text" class="text-slate-300 text-lg"></p>
+                    
+                    <div class="mt-6">
+                        <button id="details-btn" class="text-sm text-[#06b6d4] hover:underline focus:outline-none">
+                            Entenda melhor o resultado ↓
+                        </button>
+                        <div id="interpretation-details" class="mt-4 p-4 bg-[#1a152e] rounded-lg border border-[#3730a3] hidden">
+                            <p id="interpretation-details-text" class="text-slate-400 text-sm"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-card p-8 neon-border-pink">
+                <h3 class="text-2xl font-bold text-center mb-6 text-[#d946ef]">Diagnóstico da Hepatite C</h3>
+                <p class="text-center text-slate-300 mb-8">O diagnóstico segue um processo de duas etapas para confirmar a infecção ativa:</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center space-y-6 sm:space-y-0 sm:space-x-6">
+                    <div class="text-center p-5 bg-[#161228] rounded-lg border border-[#d946ef] shadow-lg neon-border-pink">
+                        <p class="font-semibold text-[#d946ef]">Passo 1</p>
+                        <p class="mt-2">Teste Anti-HCV</p>
+                    </div>
+                    
+                    <div class="text-3xl text-[#d946ef]">→</div>
+                    
+                    <div class="text-center">
+                        <p class="font-medium mb-2 text-[#d946ef]">Se Positivo:</p>
+                        <div class="text-center p-5 bg-[#161228] rounded-lg border border-[#d946ef] shadow-lg neon-border-pink">
+                            <p class="font-semibold text-[#d946ef]">Passo 2</p>
+                            <p class="mt-2">Pesquisa de RNA (PCR)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-3xl text-[#d946ef]">→</div>
+                    
+                    <div class="space-y-3">
+                        <div class="text-center p-4 bg-green-900/30 rounded-lg border border-green-500 shadow-sm neon-border"><span class="font-bold text-green-400">RNA +:</span> Doença Ativa</div>
+                        <div class="text-center p-4 bg-gray-800 rounded-lg border border-gray-600 shadow-sm"><span class="font-bold text-gray-400">RNA -:</span> Infecção Previa</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#0d0a1b] border-t border-[#3730a3] mt-24">
+        <div class="container-custom py-8 text-center text-slate-400">
+            <p>Este guia foi criado com base em dados científicos para fins educacionais. Consulte sempre um profissional de saúde para diagnósticos e tratamentos. | 2024 FuturoTech Saúde.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Configuração dos gráficos
+        const hepatitisBChartCtx = document.getElementById('hepatitisBChart').getContext('2d');
+        let hepatitisBChart;
+        const chartDescription = document.getElementById('chart-description');
+
+        const scenarios = {
+            acute: {
+                labels: ['Exposição', '1 mês', '2 meses', '3 meses', '4 meses', '5 meses', '6 meses'],
+                datasets: [
+                    { label: 'HBsAg', data: [0, 8, 10, 8, 4, 1, 0], borderColor: '#f43f5e', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBs', data: [0, 0, 0, 0, 0, 1, 5], borderColor: '#0d9488', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBc IgM', data: [0, 2, 6, 8, 10, 8, 4], borderColor: '#eab308', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBc IgG', data: [0, 0, 0, 1, 4, 8, 10], borderColor: '#2563eb', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'HBeAg', data: [0, 9, 9.5, 9, 7, 3, 0], borderColor: '#a855f7', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBe', data: [0, 0, 0.5, 1, 4, 8, 10], borderColor: '#22d3ee', tension: 0.2, fill: false, borderWidth: 3 }
+                ],
+                description: "Na <strong class='text-[#f43f5e]'>infecção aguda</strong>, o <strong>HBsAg</strong> (antígeno viral) e o <strong>Anti-HBc IgM</strong> (anticorpo de resposta inicial) surgem primeiro. O HBsAg desaparece quando o vírus é eliminado, e o <strong>Anti-HBs</strong> (anticorpo de proteção) surge, indicando a <strong>cura</strong>. O <strong>Anti-HBc IgG</strong> marca a infecção pregressa e <strong>permanece positivo</strong>."
+            },
+            chronic: {
+                labels: ['Exposição', '3 meses', '6 meses', '1 ano', '5 anos', '10 anos'],
+                datasets: [
+                    { label: 'HBsAg', data: [0, 10, 10, 10, 10, 10], borderColor: '#f43f5e', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBs', data: [0, 0, 0, 0, 0, 0], borderColor: '#0d9488', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBc IgM', data: [0, 4, 1, 0, 0, 0], borderColor: '#eab308', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBc IgG', data: [0, 2, 8, 10, 10, 10], borderColor: '#2563eb', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'HBeAg', data: [0, 9, 9, 9, 8, 5], borderColor: '#a855f7', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBe', data: [0, 0, 0, 0, 1, 4], borderColor: '#22d3ee', tension: 0.2, fill: false, borderWidth: 3 }
+                ],
+                description: "Na <strong class='text-[#f43f5e]'>infecção crônica</strong>, o <strong>HBsAg persiste por mais de 6 meses</strong>. O <strong>Anti-HBs</strong> <strong>nunca aparece</strong>, pois o corpo não consegue eliminar o vírus. O <strong>Anti-HBc IgG</strong> está presente, confirmando a infecção de longa duração, enquanto o <strong>Anti-HBc IgM</strong> é ausente ou em níveis muito baixos."
+            },
+            resolved: {
+                labels: ['Exposição', '6 meses', '1 ano', '2 anos', '5 anos', '10 anos'],
+                datasets: [
+                    { label: 'HBsAg', data: [8, 0, 0, 0, 0, 0], borderColor: '#f43f5e', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBs', data: [0, 5, 8, 10, 10, 10], borderColor: '#0d9488', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBc IgM', data: [10, 0, 0, 0, 0, 0], borderColor: '#eab308', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBc IgG', data: [4, 10, 10, 10, 10, 10], borderColor: '#2563eb', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'HBeAg', data: [10, 0, 0, 0, 0, 0], borderColor: '#a855f7', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBe', data: [0, 8, 10, 10, 10, 10], borderColor: '#22d3ee', tension: 0.2, fill: false, borderWidth: 3 }
+                ],
+                description: "Uma <strong class='text-[#0d9488]'>infecção curada</strong> é caracterizada pelo desaparecimento do <strong>HBsAg</strong> e o surgimento do <strong>Anti-HBs</strong>, que confere imunidade. O <strong>Anti-HBc IgG</strong> permanece positivo por toda a vida, servindo como um <strong>'certificado' de contato viral prévio</strong>."
+            },
+            vaccine: {
+                labels: ['Dose 1', 'Dose 2 (1 mês)', 'Dose 3 (6 meses)', '1 ano', '5 anos'],
+                datasets: [
+                    { label: 'HBsAg', data: [0, 0, 0, 0, 0], borderColor: '#f43f5e', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBs', data: [0, 4, 8, 10, 9], borderColor: '#0d9488', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBc IgM', data: [0, 0, 0, 0, 0], borderColor: '#eab308', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBc IgG', data: [0, 0, 0, 0, 0], borderColor: '#2563eb', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'HBeAg', data: [0, 0, 0, 0, 0], borderColor: '#a855f7', tension: 0.2, fill: false, borderWidth: 3 },
+                    { label: 'Anti-HBe', data: [0, 0, 0, 0, 0], borderColor: '#22d3ee', tension: 0.2, fill: false, borderWidth: 3 }
+                ],
+                description: "A <strong class='text-[#0d9488]'>vacinação</strong> apenas estimula a produção de <strong>Anti-HBs</strong>, o anticorpo de proteção. O <strong>HBsAg</strong> e o <strong>Anti-HBc</strong> (IgM e IgG) permanecem não reagentes, pois <strong>não houve contato com o vírus completo</strong>, apenas com a proteína de superfície."
+            }
+        };
+
+        function updateChart(scenario) {
+            const data = scenarios[scenario];
+            if (hepatitisBChart) {
+                hepatitisBChart.destroy();
+            }
+            hepatitisBChart = new Chart(hepatitisBChartCtx, {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'top', 
+                            labels: { 
+                                color: '#e2e8f0',
+                                font: {
+                                    family: 'Inter'
+                                }
+                            } 
+                        },
+                        tooltip: { 
+                            mode: 'index', 
+                            intersect: false, 
+                            backgroundColor: 'rgba(26, 21, 46, 0.9)', 
+                            titleColor: '#fff', 
+                            bodyColor: '#fff', 
+                            borderColor: '#4f46e5', 
+                            borderWidth: 1,
+                            bodyFont: {
+                                family: 'Inter'
+                            },
+                            titleFont: {
+                                family: 'Inter'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(71, 85, 105, 0.2)' },
+                            ticks: { color: '#94a3b8' },
+                            title: { 
+                                display: true, 
+                                text: 'Tempo', 
+                                color: '#94a3b8',
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        y: {
+                            grid: { color: 'rgba(71, 85, 105, 0.2)' },
+                            ticks: { color: '#94a3b8' },
+                            title: { 
+                                display: true, 
+                                text: 'Nível Relativo', 
+                                color: '#94a3b8',
+                                font: {
+                                    family: 'Inter'
+                                }
+                            },
+                            min: 0,
+                            max: 12
+                        }
+                    }
+                }
+            });
+            chartDescription.innerHTML = data.description;
+        }
+
+        document.querySelectorAll('.chart-button').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.chart-button').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                updateChart(button.dataset.scenario);
+            });
+        });
+
+        updateChart('acute');
+
+        // Interpretador de resultados
+        const interpretBtn = document.getElementById('interpret-btn');
+        const resultDiv = document.getElementById('interpretation-result');
+        const resultText = document.getElementById('interpretation-text');
+        const detailsBtn = document.getElementById('details-btn');
+        const detailsDiv = document.getElementById('interpretation-details');
+        const detailsText = document.getElementById('interpretation-details-text');
+
+        interpretBtn.addEventListener('click', () => {
+            const hbsag = document.getElementById('hbsag').value;
+            const antiHbs = document.getElementById('anti-hbs').value;
+            const antiHbcIgm = document.getElementById('anti-hbc-igm').value;
+            const antiHbcIgg = document.getElementById('anti-hbc-igg').value;
+            const hbeag = document.getElementById('hbeag').value;
+            const antiHbe = document.getElementById('anti-hbe').value;
+
+            let interpretation = "<strong class='text-[#f43f5e]'>Combinação de marcadores incomum ou inconclusiva.</strong> É fundamental a avaliação de um profissional de saúde. Pode ser um resultado falso-positivo ou uma fase rara da doença.";
+            let details = "Esta combinação de marcadores não corresponde aos padrões típicos de infecção por Hepatite B. Pode indicar uma fase de transição, um falso positivo ou uma variante rara do vírus. Recomenda-se repetir os exames e consultar um hepatologista para avaliação adequada.";
+
+            if (hbsag === 'nr' && antiHbs === 'nr' && antiHbcIgg === 'nr' && antiHbcIgm === 'nr') {
+                interpretation = "<strong class='text-[#f43f5e]'>Suscetível à Infecção →</strong> Não há evidência de infecção passada ou imunização. O indivíduo está desprotegido. Recomenda-se a vacinação imediata.";
+                details = "Todos os marcadores são não reagentes, indicando que a pessoa nunca teve contato com o vírus da Hepatite B e não foi vacinada. Esta é uma situação de vulnerabilidade. A vacinação é altamente recomendada para prevenir futuras infecções.";
+            } else if (hbsag === 'nr' && antiHbs === 'r' && antiHbcIgg === 'nr') {
+                interpretation = "<strong class='text-[#0d9488]'>Imunizado por Vacina →</strong> O <strong>Anti-HBs</strong> reagente é um sinal de proteção. Como o Anti-HBc (que indica contato com o vírus completo) está não reagente, a imunidade veio da vacina. Você está protegido!";
+                details = "O Anti-HBs positivo com Anti-HBc negativo indica imunidade adquirida através da vacinação, e não por infecção natural. A vacina contra Hepatite B é altamente eficaz (95% de proteção) e confere imunidade prolongada, possivelmente para toda a vida.";
+            } else if (hbsag === 'nr' && antiHbs === 'r' && antiHbcIgg === 'r') {
+                interpretation = "<strong class='text-[#0d9488]'>Imunizado por Infecção Curada →</strong> A presença do <strong>Anti-HBc IgG</strong> indica que você teve contato com o vírus da Hepatite B no passado e se curou. O <strong>Anti-HBs</strong> mostra que você desenvolveu anticorpos de proteção. Você não está doente e não transmite mais.";
+                details = "Esta é a sorologia clássica de uma infecção resolvida. O organismo eliminou o vírus e desenvolveu imunidade protetora. O Anti-HBc IgG permanecerá positivo por toda a vida, enquanto o Anti-HBs pode diminuir com o tempo, mas a imunidade celular geralmente persiste.";
+            } else if (hbsag === 'r' && antiHbs === 'nr' && antiHbcIgm === 'r' && antiHbcIgg === 'nr') {
+                interpretation = "<strong class='text-[#f43f5e]'>Infecção Aguda →</strong> O <strong>HBsAg</strong> e o <strong>Anti-HBc IgM</strong> positivos são marcadores de doença ativa e recente. Você está com Hepatite B na fase aguda. É o período mais infeccioso e requer acompanhamento médico urgente.";
+                details = "Esta é a sorologia típica da fase aguda da infecção (primeiros 6 meses). Cerca de 95% dos adultos imunocompetentes eliminam espontaneamente o vírus. O acompanhamento médico é essencial para monitorar a evolução e detectar precocemente possíveis complicações.";
+            } else if (hbsag === 'r' && antiHbs === 'nr' && antiHbcIgm === 'nr' && antiHbcIgg === 'r') {
+                if (hbeag === 'r') {
+                    interpretation = "<strong class='text-[#f43f5e]'>Infecção Crônica (Fase de Alta Replicação) →</strong> O HBsAg persiste. O <strong>HBeAg</strong> positivo indica que o vírus está se replicando ativamente. O <strong>Anti-HBe</strong> não reagente confirma a replicação. Você é um portador crônico e com alto risco de transmissão.";
+                    details = "Esta sorologia indica hepatite B crônica com replicação viral ativa. O HBeAg positivo está associado a altos níveis de replicação viral e maior infectividade. O risco de transmissão é elevado. Esta fase requer monitoramento regular e possivelmente tratamento antiviral.";
+                } else if (antiHbe === 'r') {
+                    interpretation = "<strong class='text-[#f43f5e]'>Infecção Crônica (Fase de Baixa Replicação) →</strong> O HBsAg ainda está presente, mas o <strong>Anti-HBe</strong> reagente indica que a replicação viral diminuiu. O paciente ainda é portador e pode transmitir, mas o risco de progressão da doença é menor. Requer monitoramento contínuo.";
+                    details = "A soroconversão HBeAg para Anti-HBe geralmente indica redução da replicação viral. No entanto, mutações no gene pré-core podem resultar em vírus que não produzem HBeAg mas continuam se replicando ativamente. A carga viral (HBV-DNA) deve ser monitorada para avaliar a atividade da doença.";
+                } else {
+                    interpretation = "<strong class='text-[#f43f5e]'>Infecção Crônica (Mutante Pré-Core) →</strong> HBsAg positivo, Anti-HBe e HBeAg não reagentes. Indica uma variante viral que não produz HBeAg. O paciente ainda tem alta replicação e risco de transmissão. Requer exames adicionais.";
+                    details = "Esta sorologia sugere infecção por uma variante mutante do vírus da Hepatite B que não produz HBeAg (mutação do pré-core). Esses pacientes podem ter doença hepática ativa apesar da soroconversão HBeAg. A quantificação do HBV-DNA é essencial para avaliar a replicação viral.";
+                }
+            } else if (hbsag === 'nr' && antiHbs === 'nr' && antiHbcIgg === 'r') {
+                interpretation = "<strong class='text-[#eab308]'>Cenário Complexo ('Janela Imunológica' ou Imunidade Passada) →</strong> O <strong>Anti-HBc IgG</strong> é o único marcador positivo. Pode ser a 'janela imunológica' (fase entre o desaparecimento do HBsAg e o surgimento do Anti-HBs) ou uma infecção curada há muito tempo onde o Anti-HBs se tornou indetectável. Exige exames adicionais para esclarecer.";
+                details = "Este padrão sorológico pode representar: 1) A 'janela imunológica' da resolução da infecção aguda (entre o desaparecimento do HBsAg e o aparecimento do Anti-HBs); 2) Infecção remota com Anti-HBs abaixo do nível detectável; 3) Falso positivo do Anti-HBc; 4) Infecção oculta por HBV. A detecção do HBV-DNA pode esclarecer o diagnóstico.";
+            }
+            
+            resultText.innerHTML = interpretation;
+            detailsText.innerHTML = details;
+            resultDiv.classList.remove('hidden');
+            detailsDiv.classList.add('hidden');
+            detailsBtn.textContent = 'Entenda melhor o resultado ↓';
+        });
+
+        detailsBtn.addEventListener('click', () => {
+            detailsDiv.classList.toggle('hidden');
+            detailsBtn.textContent = detailsDiv.classList.contains('hidden') 
+                ? 'Entenda melhor o resultado ↓' 
+                : 'Ocultar detalhes ↑';
+        });
+
+        // Informações da estrutura viral
+        const virusInfo = {
+            'hbsag-protein': 'O <strong class="text-[#06b6d4]">HBsAg</strong> (Antígeno de Superfície) é a proteína externa do vírus. Sua presença no sangue indica uma <strong>infecção ativa</strong>, seja ela aguda ou crônica. É o primeiro marcador a aparecer após a exposição ao vírus.',
+            'hbeag-protein': 'O <strong class="text-[#9d4edd]">HBeAg</strong> (Antígeno "e") é uma proteína viral que indica <strong>replicação viral ativa</strong>. Sua presença significa que o vírus está se multiplicando e o paciente é altamente infeccioso.',
+            'nucleocapsid': 'O <strong class="text-[#ef4444]">HBcAg</strong> (Antígeno do Core) é a proteína que forma o nucleocapsídeo, a estrutura interna que envolve o DNA viral. Ele não é detectado no sangue, mas o corpo produz anticorpos contra ele (Anti-HBc).',
+            'dna': 'O <strong class="text-[#d946ef]">DNA Viral</strong> é o material genético do vírus da Hepatite B. A sua detecção no sangue (exame de carga viral) é um indicador direto da replicação viral e é usada para monitorar a resposta ao tratamento.',
+            'envelope': 'O <strong class="text-[#0ea5e9]">Envelope Lipídico</strong> é a camada mais externa do vírus, onde o HBsAg está incrustado. É essencial para a entrada do vírus nas células do fígado.',
+            'polymerase': 'A <strong class="text-[#4ade80]">Polimerase</strong> é a enzima responsável pela replicação do DNA viral. É o alvo de muitos medicamentos antivirais usados no tratamento da Hepatite B crônica.'
+        };
+        
+        const virusParts = document.querySelectorAll('.virus-part');
+        const virusInfoBox = document.getElementById('virus-info-box');
+        
+        // Estado para controlar qual parte está ativa
+        let activeVirusPart = null;
+        
+        virusParts.forEach(part => {
+            part.addEventListener('click', () => {
+                const info = virusInfo[part.id];
+                
+                // Se já está ativo, desativa
+                if (activeVirusPart === part) {
+                    part.classList.remove('active');
+                    activeVirusPart = null;
+                    virusInfoBox.innerHTML = `
+                        <h3 class="text-xl font-bold text-[#06b6d4] mb-3">Componentes do VHB</h3>
+                        <p class="text-slate-300">Passe o mouse ou clique nos componentes do vírus para ver informações detalhadas sobre cada parte estrutural do vírus da Hepatite B.</p>
+                    `;
+                } else {
+                    // Remove a classe ativa de qualquer parte anterior
+                    if (activeVirusPart) {
+                        activeVirusPart.classList.remove('active');
+                    }
+                    
+                    // Ativa a parte clicada
+                    part.classList.add('active');
+                    activeVirusPart = part;
+                    
+                    if (info) {
+                        virusInfoBox.innerHTML = `
+                            <h3 class="text-xl font-bold text-[#06b6d4] mb-2">${part.textContent.replace('<br>(HBcAg)', '').trim()}</h3>
+                            <p class="text-slate-300">${info}</p>
+                        `;
+                    }
+                }
+            });
+            
+            part.addEventListener('mouseenter', () => {
+                if (!activeVirusPart) {
+                    const info = virusInfo[part.id];
+                    if (info) {
+                        virusInfoBox.innerHTML = `
+                            <h3 class="text-xl font-bold text-[#06b6d4] mb-2">${part.textContent.replace('<br>(HBcAg)', '').trim()}</h3>
+                            <p class="text-slate-300">${info}</p>
+                        `;
+                    }
+                }
+            });
+            
+            part.addEventListener('mouseleave', () => {
+                if (!activeVirusPart) {
+                    virusInfoBox.innerHTML = `
+                        <h3 class="text-xl font-bold text-[#06b6d4] mb-3">Componentes do VHB</h3>
+                        <p class="text-slate-300">Passe o mouse ou clique nos componentes do vírus para ver informações detalhadas sobre cada parte estrutural do vírus da Hepatite B.</p>
+                    `;
+                }
+            });
+        });
+
+        // Ciclo de vida viral
+        const lifecycleSteps = document.querySelectorAll('.lifecycle-step');
+        
+        lifecycleSteps.forEach(step => {
+            step.addEventListener('click', () => {
+                const isActive = step.classList.contains('active');
+                lifecycleSteps.forEach(s => s.classList.remove('active'));
+                if (!isActive) {
+                    step.classList.add('active');
+                }
+            });
+        });
+
+        // Navegação suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Observador de interseção para destacar a seção atual na navegação
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.3
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+        
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    });
+    </script>
+</body>
+</html>
